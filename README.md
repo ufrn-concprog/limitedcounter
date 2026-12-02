@@ -1,12 +1,12 @@
-# Racy Counter
+# Limited Counter
 
 [![Go](https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white)](https://go.dev/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-This repository contains a small [Go](https://go.dev/) program that demonstrates how concurrent operations can produce an unexpected result due to non-determinism.
+This repository contains a small [Go](https://go.dev/) program that shows how concurrent operations can produce unexpected results due to non-determinism.
 
 ## 📊 About
 
-`LimitedCounter` stores a current value (`n`) and a maximum value (`max`). Its value is an atomic integer, so individual reads and updates are safe to perform from multiple goroutines without a mutex.
+`LimitedCounter` stores a current value (`n`) and a maximum value (`max`). Its value is an atomic integer, so individual reads and updates are safe across multiple goroutines without a mutex.
 
 The `Increment()` method is intended to keep the counter at or below `max`. It first reads the value with `Load()` and, if the value is below `max`, increments it with `Add()`, thereby featuring a *check-then-act* sequence:
 
@@ -16,7 +16,7 @@ if c.n.Load() < c.max {    // Step 1: Check (atomic)
 }
 ```
 
-Each operation is atomic on its own, but the pair is not atomic as a unit, so another goroutine can run after the check and before the increment. For example, if two goroutines both read `0` while `max` is 1, each passes the check and increments the counter. The final value becomes 2, exceeding `max`.
+Each operation is atomic on its own, but the pair is not atomic as a unit, so another goroutine can run between the check and the increment. For example, if two goroutines both read `0` while `max` is 1, each passes the check and increments the counter. The final value becomes 2, exceeding `max`.
 
 `main()` waits for both goroutines to finish, then checks whether the counter exceeded its maximum. One possible sequence is:
 
