@@ -62,7 +62,7 @@ bash run.sh
 bash run.sh 10000
 ```
 
-For example, one run might produce:
+An example of output from running the script is:
 
 ```plain
 passed 4999 of 5000 runs, failed 1
