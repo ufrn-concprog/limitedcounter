@@ -4,7 +4,7 @@
 
 This repository contains a small [Go](https://go.dev/) program that shows how concurrent operations can produce unexpected results due to non-determinism.
 
-## 📊 About
+## 📄 About
 
 `LimitedCounter` stores a current value (`n`) and a maximum value (`max`). Its value is an atomic integer, so individual reads and updates are safe across multiple goroutines without a mutex.
 
@@ -37,11 +37,11 @@ test-counter/
 
 ## 🚀 Getting started
 
-### ✅ Prerequisites
+### Prerequisites
 
 Install Go 1.19 or later by following the instructions on the official [downloads page](https://go.dev/dl/). The program uses only the Go standard library.
 
-### ▶️ Running
+### Running
 
 From the repository root, run:
 
